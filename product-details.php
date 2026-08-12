@@ -46,33 +46,18 @@ $ec_size        = isset($ec['size'])        ? (bool)$ec['size']        : true;
 $ec_download    = isset($ec['download'])    ? (bool)$ec['download']    : true;
 $ec_heading     = !empty($ec['heading'])    ? $ec['heading']           : 'Customize Your Name';
 
-// 12-Color Palette for Name Plate Swatches
+// 12-Color Palette
 $ec_preset_colors = [
-    '#000000' => 'Black',
-    '#FFFFFF' => 'White',
-    '#FFD700' => 'Golden',
-    '#C0C0C0' => 'Silver',
-    '#B76E79' => 'Rose Gold',
-    '#FF0000' => 'Red',
-    '#FFFF00' => 'Yellow',
-    '#87CEEB' => 'Sky Blue',
-    '#0000FF' => 'Blue',
-    '#FF8C00' => 'Orange',
-    '#008000' => 'Green',
-    '#800080' => 'Purple'
+    '#000000' => 'Black', '#FFFFFF' => 'White', '#FFD700' => 'Golden',
+    '#C0C0C0' => 'Silver', '#B76E79' => 'Rose Gold', '#FF0000' => 'Red',
+    '#FFFF00' => 'Yellow', '#87CEEB' => 'Sky Blue', '#0000FF' => 'Blue',
+    '#FF8C00' => 'Orange', '#008000' => 'Green', '#800080' => 'Purple'
 ];
 
-// Vibrant Neon Palette for LED Mirrors & LED Name Plates
 $neon_palette = [
-    '#FFFDD0' => 'Warm White',
-    '#FFFF00' => 'Yellow',
-    '#FFFFFF' => 'White',
-    '#FFC0CB' => 'Pink',
-    '#FF0000' => 'Red',
-    '#87CEEB' => 'Sky Blue',
-    '#00FF00' => 'Green',
-    '#FF8C00' => 'Orange',
-    '#800080' => 'Purple'
+    '#FFFDD0' => 'Warm White', '#FFFF00' => 'Yellow', '#FFFFFF' => 'White',
+    '#FFC0CB' => 'Pink', '#FF0000' => 'Red', '#87CEEB' => 'Sky Blue',
+    '#00FF00' => 'Green', '#FF8C00' => 'Orange', '#800080' => 'Purple'
 ];
 
 $default_base = $ec['default_base'] ?? 'white';
@@ -86,10 +71,9 @@ if (!empty($product['text_zones'])) { $text_zones = json_decode($product['text_z
 $text_zones_json = json_encode($text_zones);
 
 // Default initial colors
-$initial_flower_color = ($is_led_mirror || $is_led_name_plate) ? '#FFFDD0' : '#FFFFFF';
+$initial_flower_color = ($is_led_mirror || $is_led_name_plate) ? '#FFD700' : '#FFFFFF';
 $initial_text_color   = (!empty($text_zones) && isset($text_zones[0]['color'])) ? $text_zones[0]['color'] : '#000000';
 
-// SIZE OPTIONS FROM DATABASE (Admin Configurable)
 $size_options = [];
 if (!empty($product['size_options'])) { 
     $size_options = json_decode($product['size_options'], true) ?? []; 
@@ -103,9 +87,7 @@ $enabled_sizes = array_values(array_filter($size_options, function($s) { return 
 $single_size_obj = !empty($enabled_sizes) ? $enabled_sizes[0] : ['label'=>'Standard Size', 'price_adj'=>0, 'dimensions'=>'16x12 Inch'];
 $single_label = $single_size_obj['label'] ?? 'Standard Size';
 $single_dim = $single_size_obj['dimensions'] ?? '16x12 Inch';
-if (!empty($single_dim) && stripos($single_dim, 'inch') === false) {
-    $single_dim .= ' Inch';
-}
+if (!empty($single_dim) && stripos($single_dim, 'inch') === false) { $single_dim .= ' Inch'; }
 
 $product_image = '';
 if (!empty($product['pro_img'])) { $images = explode(',', $product['pro_img']); $product_image = $images[0]; }
@@ -131,7 +113,7 @@ $show_neon_colors = ($ec_bg_color && !$has_text_zones);
         
         /* MIRROR GLASS & TOUCH BUTTON */
         .mirror-glass-glare { position:absolute; top:0; left:0; width:100%; height:100%; z-index:5; pointer-events:none; background: linear-gradient(135deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.03) 30%, rgba(255,255,255,0) 50%, rgba(255,255,255,0.05) 75%, rgba(255,255,255,0.12) 100%); }
-        .mirror-touch-sensor { position:absolute; bottom:24px; left:50%; transform:translateX(-50%); z-index:15; display:flex; flex-direction:column; align-items:center; justify-content:center; width:54px; height:54px; border-radius:50%; background:rgba(15, 23, 42, 0.75); border:2px solid rgba(255, 255, 255, 0.4); box-shadow: 0 0 15px rgba(255, 255, 255, 0.2); cursor:pointer; transition:all 0.3s cubic-bezier(0.4, 0, 0.2, 1); backdrop-filter:blur(8px); user-select:none; }
+        .mirror-touch-sensor { position:absolute; bottom:24px; left:50%; transform:translateX(-50%); z-index:15; display:flex; flex-direction:column; align-items:center; justify-content:center; width:54px; height:54px; border-radius:50%; background:rgba(15, 23, 42, 0.75); border:2px solid rgba(255, 255, 255, 0.4); box-shadow: 0 0 15px rgba(255, 255, 255, 0.2); cursor:pointer; transition:all 0.3s; backdrop-filter:blur(8px); }
         .mirror-touch-sensor:hover { transform:translateX(-50%) scale(1.08); border-color:rgba(255, 255, 255, 0.8); }
         .mirror-touch-sensor .power-icon { width:22px; height:22px; fill:none; stroke:#ffffff; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; transition:all 0.3s; }
         .mirror-touch-sensor .sensor-label { font-size:8px; font-weight:700; color:#ffffff; letter-spacing:0.8px; margin-top:2px; opacity:0.85; }
@@ -149,19 +131,26 @@ $show_neon_colors = ($ec_bg_color && !$has_text_zones);
         
         .section-title { font-size:0.85rem; font-weight:700; margin-bottom:10px; margin-top:22px; color:#475569; display:flex; align-items:center; gap:6px; text-transform:uppercase; letter-spacing:0.7px; }
         
-        /* 1 SINGLE PREMIUM APPLE/MYNTRA SIZE BUTTON CARD */
-        .premium-single-size-btn { background: #0f172a; border: 1.5px solid #0f172a; border-radius: 14px; padding: 12px 18px; display: inline-flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 20px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18); min-width: 240px; }
-        .size-btn-left { display: flex; align-items: center; gap: 12px; }
-        .size-icon-badge { width: 38px; height: 38px; border-radius: 10px; background: rgba(255, 255, 255, 0.12); display: flex; align-items: center; justify-content: center; font-size: 1.15rem; color: #fff; }
-        .size-btn-title { font-size: 0.95rem; font-weight: 700; color: #ffffff; display: block; }
-        .size-btn-dimensions { font-size: 0.8rem; color: #94a3b8; font-weight: 600; display: block; margin-top: 1px; }
-        .size-status-badge { font-size: 0.75rem; font-weight: 700; color: #4ade80; background: rgba(74, 222, 128, 0.15); padding: 4px 10px; border-radius: 8px; border: 1px solid rgba(74, 222, 128, 0.3); }
+        /* SLEEK PREMIUM SIZE CARD */
+        .premium-single-size-btn { background: linear-gradient(145deg, #ffffff, #f8fafc); border: 2px solid #3b82f6; border-radius: 16px; padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 24px; box-shadow: 0 6px 20px rgba(59, 130, 246, 0.15); width: 100%; transition: transform 0.3s; }
+        .premium-single-size-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(59, 130, 246, 0.25); }
+        .size-btn-left { display: flex; align-items: center; gap: 15px; }
+        .size-icon-badge { width: 48px; height: 48px; border-radius: 12px; background: #3b82f6; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; color: #fff; box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3); }
+        .size-btn-title { font-size: 1rem; font-weight: 700; color: #64748b; display: block; text-transform: uppercase; letter-spacing: 0.5px; }
+        .size-btn-dimensions { font-size: 1.3rem; color: #0f172a; font-weight: 900; display: block; margin-top: 2px; }
+        .size-status-badge { font-size: 0.8rem; font-weight: 800; color: #fff; background: #22c55e; padding: 6px 14px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.5px; box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3); }
         
         /* WHITE & BLACK BASE TOGGLE */
         .base-toggle-wrapper { display: flex; background: #f1f5f9; padding: 5px; border-radius: 30px; border: 1px solid #cbd5e1; max-width: 280px; margin-bottom: 20px; }
         .base-toggle-btn { flex: 1; border: none; background: transparent; padding: 10px 18px; font-size: 12px; font-weight: 700; border-radius: 25px; cursor: pointer; transition: all 0.25s ease; text-transform: uppercase; color: #475569; letter-spacing: 0.5px; }
         .base-toggle-btn.active-white { background: #ffffff; color: #0f172a; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
         .base-toggle-btn.active-black { background: #0f172a; color: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.25); }
+
+        /* GLOW TOGGLE BUTTONS (LED NAME PLATE) */
+        .glow-toggle-wrapper { display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+        .glow-toggle-btn { flex: 1; min-width: 140px; padding: 12px 16px; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 12px; font-weight: 700; color: #475569; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 0.9rem; }
+        .glow-toggle-btn:hover { background: #f1f5f9; border-color: #94a3b8; }
+        .glow-toggle-btn.active { background: #0f172a; border-color: #0f172a; color: #fff; box-shadow: 0 4px 15px rgba(15, 23, 42, 0.25); }
         
         /* COLOR SWATCHES */
         .tz-color-swatch { width:30px; height:30px; border-radius:50%; cursor:pointer; transition:all 0.2s; display:inline-block; box-shadow:0 2px 5px rgba(0,0,0,0.15); }
@@ -170,9 +159,7 @@ $show_neon_colors = ($ec_bg_color && !$has_text_zones);
         .tz-color-swatches { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:18px; }
         
         .btn-blink-neon { background: #f8fafc; border: 2px solid #cbd5e1; color: #334155; padding: 12px 24px; border-radius: 30px; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: all 0.3s; display: inline-flex; align-items: center; gap: 8px; }
-        .btn-blink-neon:hover { border-color: #94a3b8; background:#f1f5f9; }
         .btn-blink-neon.active { background: #0f172a; border-color: #0f172a; color: #fff; box-shadow: 0 0 18px rgba(15, 23, 42, 0.4); }
-        .blink-status-badge { font-size: 0.75rem; font-weight: 700; color: #e76f51; margin-left: 10px; }
         
         /* MODERN TEXT ZONE CARD */
         .tz-card { background:#f8fafc; border:1.5px solid #e2e8f0; border-radius:14px; padding:18px; margin-bottom:14px; transition:all 0.2s; }
@@ -180,12 +167,10 @@ $show_neon_colors = ($ec_bg_color && !$has_text_zones);
         .tz-card-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
         .tz-card-title { font-size:14px; font-weight:700; color:#1e293b; }
         .tz-required-badge { background:#e74c3c; color:#fff; font-size:10px; padding:2px 8px; border-radius:10px; margin-left:6px; font-weight:600; }
-        .tz-char-limit { font-size:11px; color:#64748b; font-weight:600; }
         .tz-card textarea { width:100%; padding:12px 14px; border:1.5px solid #cbd5e1; border-radius:10px; font-size:14px; resize:vertical; min-height:55px; box-sizing:border-box; background:#fff; font-family:inherit; }
         .tz-card textarea:focus { border-color:#e76f51; outline:none; }
-        .tz-char-count { font-size:11px; color:#94a3b8; text-align:right; margin-top:5px; font-weight:600; }
         
-        /* SLEEK TEXT SIZE COUNTER WITH VISIBLE PX DISPLAY */
+        /* SLEEK TEXT SIZE COUNTER */
         .tz-size-control { display:flex; align-items:center; justify-content:space-between; margin-top:12px; padding-top:12px; border-top:1px solid #e2e8f0; }
         .tz-size-control label { font-size:12px; font-weight:700; color:#475569; }
         .size-input-group { display:flex; align-items:center; gap:6px; }
@@ -208,7 +193,8 @@ $show_neon_colors = ($ec_bg_color && !$has_text_zones);
         .canvas-tools { display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; align-items:center; }
         .canvas-tool-btn { padding:6px 14px; background:#f8f9fa; border:1px solid #ddd; border-radius:8px; cursor:pointer; font-size:0.85rem; font-weight:600; }
         .canvas-tool-btn.active { background:#e76f51; color:#fff; border-color:#e76f51; }
-        .undo-btn { background:#64748b; color:#fff; border-color:#64748b; }  
+        .undo-btn { background:#64748b; color:#fff; border-color:#64748b; }
+        
         .editing-hint { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:rgba(15,23,42,0.95); color:#fff; padding:10px 24px; border-radius:30px; font-size:13px; font-weight:600; z-index:999; display:none; box-shadow:0 10px 25px rgba(0,0,0,0.3); }
     </style>
 </head>
@@ -223,20 +209,16 @@ $show_neon_colors = ($ec_bg_color && !$has_text_zones);
                     <div class="col-lg-6">
                         <div class="product-image-container" id="imageContainer">
                             <?php if ($is_led_mirror): ?>
-                            <!-- Real Mirror Glass Shimmer Overlay -->
                             <div class="mirror-glass-glare"></div>
-                            
-                            <!-- Real Capacitive Touch Sensor Button ON THE MIRROR -->
                             <div class="mirror-touch-sensor" id="mirrorTouchButton" title="Touch to Toggle Neon Blink">
                                 <svg class="power-icon" viewBox="0 0 24 24">
                                     <path d="M12 2v10M18.36 6.64a9 9 0 1 1-12.73 0"></path>
                                 </svg>
                                 <span class="sensor-label">TOUCH</span>
                             </div>
-                            
                             <span class="interactive-badge">💡 Click Mirror Touch Button below to Toggle Neon Blink</span>
                             <?php elseif ($is_led_name_plate): ?>
-                            <span class="interactive-badge">✨ Live LED Glow Name Plate & Shadow Preview</span>
+                            <span class="interactive-badge">✨ Live LED Glow Name Plate Preview</span>
                             <?php else: ?>
                             <span class="interactive-badge">👆 Click & Drag Name on Image to Edit</span>
                             <?php endif; ?>
@@ -273,21 +255,20 @@ $show_neon_colors = ($ec_bg_color && !$has_text_zones);
                                 <?php endif; ?>
                             </div>
                             
-                            <!-- 2. SINGLE LUXURY SIZE BUTTON/BADGE -->
+                            <!-- 2. HIGH VISIBILITY PREMIUM SIZE CARD -->
                             <?php if ($ec_size): ?>
                             <div class="section-title">📏 SIZE SPECIFICATION (IN INCHES)</div>
                             <div class="premium-single-size-btn">
                                 <div class="size-btn-left">
-                                    <div class="size-icon-badge">📐</div>
                                     <div>
                                         <span class="size-btn-title"><?php echo htmlspecialchars($single_label); ?></span>
                                         <span class="size-btn-dimensions"><?php echo htmlspecialchars($single_dim); ?></span>
                                     </div>
                                 </div>
-                                <div class="size-status-badge">✓ Included</div>
                             </div>
                             <?php endif; ?>
 
+                            <!-- ==================== CONDITION A: LED MIRROR CONTROLS ==================== -->
                             <?php if ($is_led_mirror): ?>
                             
                             <div class="section-title">💡 Neon Light Colors (Pick 1st Color)</div>
@@ -325,6 +306,7 @@ $show_neon_colors = ($ec_bg_color && !$has_text_zones);
                             <!-- ==================== CONDITION B: LED NAME PLATE & NAME PLATE ==================== -->
                             <?php else: ?>
 
+                            <!-- 3. WHITE & BLACK BASE BACKGROUND TOGGLE -->
                             <?php if ($ec_bg_color): ?>
                             <div class="section-title">🖼️ Design Base Background</div>
                             <div class="base-toggle-wrapper">
@@ -333,8 +315,18 @@ $show_neon_colors = ($ec_bg_color && !$has_text_zones);
                             </div>
                             <?php endif; ?>
 
+                            <!-- MANUAL SHADOW TOGGLES FOR LED NAME PLATE -->
+                            <?php if ($is_led_name_plate): ?>
+                            <div class="section-title">✨ LED Shadow Effects (Manual Control)</div>
+                            <div class="glow-toggle-wrapper">
+                                <button type="button" class="glow-toggle-btn" id="btnDesignShadow">🖼️ Design Shadow: OFF</button>
+                                <button type="button" class="glow-toggle-btn" id="btnTextShadow">🔤 Text Shadow: OFF</button>
+                            </div>
+                            <?php endif; ?>
+
+                            <!-- 4. FLOWER / ARTWORK DESIGN COLOUR -->
                             <?php if ($show_text_colors): ?>
-                            <div class="section-title"><?php echo $is_led_name_plate ? '✨ LED Neon Glow Colour (Artwork)' : '🎨 Flower & Border Design Colour'; ?></div>
+                            <div class="section-title"><?php echo $is_led_name_plate ? '🎨 LED Neon Glow Colour (Artwork)' : '🎨 Flower & Border Design Colour'; ?></div>
                             <div class="tz-color-swatches" id="flowerDesignColors">
                                 <?php foreach($ec_preset_colors as $colorCode => $colorName): 
                                     $isActive = ($colorCode == $initial_flower_color) ? 'active' : '';
@@ -366,6 +358,7 @@ $show_neon_colors = ($ec_bg_color && !$has_text_zones);
 
                             <?php endif; ?> <!-- END CONDITION A/B -->
 
+                            <!-- 6. CUSTOMIZE YOUR NAME -->
                             <?php if ($has_text_zones): ?>
                             <div class="section-title">✏️ <?php echo htmlspecialchars($ec_heading); ?></div>
                             <div id="tzFieldsWrap">
@@ -429,14 +422,18 @@ $(function() {
     var $img = $('#productImage');
     var MAX_TEXT_LINES = 5;
     var basePrice = <?php echo $product['selling_price']; ?>;
-    var sizePriceAdj = <?php echo floatval($enabled_sizes[0]['price_adj'] ?? 0); ?>;
-    var selectedSize = '<?php echo !empty($enabled_sizes) ? htmlspecialchars(array_values($enabled_sizes)[0]['label'] ?? 'Standard Size') : 'Standard Size'; ?>';
+    var sizePriceAdj = <?php echo floatval($single_size_obj['price_adj'] ?? 0); ?>;
+    var selectedSize = '<?php echo htmlspecialchars($single_label); ?>';
     var originalImageData = null;
     
     // Colors & States
     var currentColor = '<?php echo $initial_flower_color; ?>';
     var activeBaseBackground = '<?php echo $default_base; ?>'; 
     var globalTextColor = '<?php echo $initial_text_color; ?>';
+
+    // Manual Glow States (LED Name Plate Only)
+    var isDesignShadowActive = false;
+    var isTextShadowActive = false;
     
     // LED Mirror Variables
     var currentThreshold = 80;
@@ -462,6 +459,7 @@ $(function() {
         this.zoneIdx=-1; this.x=canvas.width/2; this.y=canvas.height/2;
     }
 
+    // Toggle White/Black Base
     window.toggleBaseBackground = function(type) {
         if(IS_LED_MIRROR) return;
         activeBaseBackground = type;
@@ -479,6 +477,21 @@ $(function() {
             $('#whiteBaseBtn').removeClass('active-white');
         }
     }
+
+    // Toggle Manual Glow Features
+    $('#btnDesignShadow').on('click', function() {
+        isDesignShadowActive = !isDesignShadowActive;
+        $(this).toggleClass('active', isDesignShadowActive);
+        $(this).text(isDesignShadowActive ? '🖼️ Design Shadow: ON' : '🖼️ Design Shadow: OFF');
+        R();
+    });
+
+    $('#btnTextShadow').on('click', function() {
+        isTextShadowActive = !isTextShadowActive;
+        $(this).toggleClass('active', isTextShadowActive);
+        $(this).text(isTextShadowActive ? '🔤 Text Shadow: ON' : '🔤 Text Shadow: OFF');
+        R();
+    });
 
     function updatePrice() {
         var qty = parseInt($('#quantity').val()) || 1;
@@ -534,7 +547,6 @@ $(function() {
         R();
     };
 
-    // VISIBLE FONT SIZE ADJUSTMENT IN PX
     window.adjustTextSize = function(i, delta) {
         var hid = document.getElementById('tz_size_' + i);
         if (!hid) return;
@@ -577,15 +589,9 @@ $(function() {
                 var lightness = (r + g + b) / 3;
                 if (a > 0 && lightness <= currentThreshold) {
                     if (colorApplied && rgb) {
-                        maskData.data[i] = rgb.r;
-                        maskData.data[i+1] = rgb.g;
-                        maskData.data[i+2] = rgb.b;
-                        maskData.data[i+3] = 255;
+                        maskData.data[i] = rgb.r; maskData.data[i+1] = rgb.g; maskData.data[i+2] = rgb.b; maskData.data[i+3] = 255;
                     } else {
-                        maskData.data[i] = r;
-                        maskData.data[i+1] = g;
-                        maskData.data[i+2] = b;
-                        maskData.data[i+3] = 255;
+                        maskData.data[i] = r; maskData.data[i+1] = g; maskData.data[i+2] = b; maskData.data[i+3] = 255;
                     }
                 } else {
                     maskData.data[i+3] = 0;
@@ -618,89 +624,99 @@ $(function() {
 
             ctx.drawImage(mask, 0, 0);
         }
-        // ==================== CASE 2: LED NAME PLATE ====================
-        else if (IS_LED_NAME_PLATE) {
-            ctx.fillStyle = (activeBaseBackground === 'black') ? '#0f172a' : '#ffffff';
-            ctx.fillRect(0, 0, w, h);
-
-            var imgData = ctx.createImageData(w, h);
-            var orig = originalImageData.data;
-            var p = imgData.data;
-
-            var fgRgb = H(currentColor || '#FFFDD0');
-            var bgRgb = (activeBaseBackground === 'black') 
-                        ? { r: 15, g: 23, b: 42 }
-                        : { r: 255, g: 255, b: 255 };
-
-            for (var i = 0; i < orig.length; i += 4) {
-                var r = orig[i], g = orig[i+1], b = orig[i+2], a = orig[i+3];
-                if (a === 0) { p[i+3] = 0; continue; }
-                var lightness = (r + g + b) / 3;
-                var isBackgroundPixel = (r > 215 && g > 215 && b > 215) || (a < 25);
-
-                if (isBackgroundPixel) {
-                    p[i]   = bgRgb.r;
-                    p[i+1] = bgRgb.g;
-                    p[i+2] = bgRgb.b;
-                    p[i+3] = 255;
-                } else {
-                    var factor = Math.max(0.35, Math.min(1.3, lightness / 130));
-                    p[i]   = Math.min(255, Math.round(fgRgb.r * factor));
-                    p[i+1] = Math.min(255, Math.round(fgRgb.g * factor));
-                    p[i+2] = Math.min(255, Math.round(fgRgb.b * factor));
-                    p[i+3] = a;
-                }
-            }
-            
-            var tempCanvas = document.createElement('canvas');
-            tempCanvas.width = w; tempCanvas.height = h;
-            tempCanvas.getContext('2d').putImageData(imgData, 0, 0);
-
-            ctx.save();
-            ctx.shadowColor = currentColor || '#FFFDD0';
-            ctx.shadowBlur = 18;
-            ctx.globalCompositeOperation = 'lighter';
-            ctx.drawImage(tempCanvas, 0, 0);
-            ctx.restore();
-
-            ctx.drawImage(tempCanvas, 0, 0);
-        }
-        // ==================== CASE 3: STANDARD NAME PLATE (STRICT FLOWER/BORDER SEPARATION) ====================
+        // ==================== CASE 2: NAME PLATE & LED NAME PLATE ====================
         else {
+            // SMART CORNER DETECTION TO AVOID COLOR INVERSION
+            var orig = originalImageData.data;
+            var cornerR = orig[0], cornerG = orig[1], cornerB = orig[2], cornerA = orig[3];
+            var bgLightness = (cornerR + cornerG + cornerB) / 3;
+            
+            var isBgTransparent = (cornerA < 50);
+            var isBgWhite = (!isBgTransparent && bgLightness > 200);
+            var isBgBlack = (!isBgTransparent && bgLightness < 50);
+
+            // Fill Base Background
+            var bgRgb = (activeBaseBackground === 'black') ? { r: 15, g: 23, b: 42 } : { r: 255, g: 255, b: 255 };
             ctx.fillStyle = (activeBaseBackground === 'black') ? '#0f172a' : '#ffffff';
             ctx.fillRect(0, 0, w, h);
 
             var imgData = ctx.createImageData(w, h);
-            var orig = originalImageData.data;
             var p = imgData.data;
-
             var fgRgb = H(currentColor || '#FFD700');
-            var bgRgb = (activeBaseBackground === 'black') 
-                        ? { r: 15, g: 23, b: 42 }
-                        : { r: 255, g: 255, b: 255 };
 
             for (var i = 0; i < orig.length; i += 4) {
                 var r = orig[i], g = orig[i+1], b = orig[i+2], a = orig[i+3];
-                if (a < 20) {
-                    p[i] = bgRgb.r; p[i+1] = bgRgb.g; p[i+2] = bgRgb.b; p[i+3] = 255;
-                    continue;
-                }
-                var lightness = (r + g + b) / 3;
+                var isBackground = false;
+                var inkAlpha = a; // Represents opacity of artwork
 
-                // Only bright pixels (>130) are treated as Floral Border / Artwork
-                if (lightness > 130) {
-                    p[i]   = fgRgb.r;
-                    p[i+1] = fgRgb.g;
-                    p[i+2] = fgRgb.b;
-                    p[i+3] = a;
+                // 1. Detect if current pixel is background
+                if (isBgTransparent) {
+                    if (a < 50) isBackground = true;
+                } else if (isBgWhite) {
+                    if (r > 200 && g > 200 && b > 200) {
+                        isBackground = true;
+                    } else {
+                        // Extract dark artwork opacity from white background (Anti-aliasing fix)
+                        inkAlpha = 255 - ((r + g + b) / 3); 
+                    }
+                } else if (isBgBlack) {
+                    if (r < 50 && g < 50 && b < 50) {
+                        isBackground = true;
+                    } else {
+                        // Extract bright artwork opacity from black background
+                        inkAlpha = (r + g + b) / 3; 
+                    }
                 } else {
-                    p[i]   = bgRgb.r;
-                    p[i+1] = bgRgb.g;
-                    p[i+2] = bgRgb.b;
-                    p[i+3] = 255;
+                    // Fallback
+                    if (a < 50 || ((r+g+b)/3 < 100)) isBackground = true;
+                }
+
+                // 2. Apply Colors Correctly (No Inversion)
+                if (isBackground) {
+                    // Make transparent if shadow is active, else apply selected Base Board Color
+                    if (isDesignShadowActive) {
+                        p[i+3] = 0; 
+                    } else {
+                        p[i] = bgRgb.r; p[i+1] = bgRgb.g; p[i+2] = bgRgb.b; p[i+3] = 255;
+                    }
+                } else {
+                    // Apply selected Artwork Color
+                    if (isDesignShadowActive) {
+                        p[i] = fgRgb.r; p[i+1] = fgRgb.g; p[i+2] = fgRgb.b; p[i+3] = inkAlpha;
+                    } else {
+                        // Smooth blend with background board to avoid rough pixels
+                        var blend = inkAlpha / 255;
+                        p[i]   = Math.round(fgRgb.r * blend + bgRgb.r * (1 - blend));
+                        p[i+1] = Math.round(fgRgb.g * blend + bgRgb.g * (1 - blend));
+                        p[i+2] = Math.round(fgRgb.b * blend + bgRgb.b * (1 - blend));
+                        p[i+3] = 255;
+                    }
                 }
             }
-            ctx.putImageData(imgData, 0, 0);
+
+            // Draw with Shadow if Active
+            if (isDesignShadowActive) {
+                var tempCanvas = document.createElement('canvas');
+                tempCanvas.width = w; tempCanvas.height = h;
+                tempCanvas.getContext('2d').putImageData(imgData, 0, 0);
+
+                ctx.save();
+                ctx.shadowColor = currentColor || '#FFD700';
+                ctx.shadowOffsetX = 0;
+                ctx.shadowOffsetY = 0;
+                ctx.globalCompositeOperation = 'lighter';
+                
+                // Deep neon aura spread
+                ctx.shadowBlur = 20;
+                ctx.drawImage(tempCanvas, 0, 0);
+                ctx.shadowBlur = 10;
+                ctx.drawImage(tempCanvas, 0, 0);
+                
+                ctx.restore();
+                ctx.drawImage(tempCanvas, 0, 0); // Solid crisp artwork on top
+            } else {
+                ctx.putImageData(imgData, 0, 0);
+            }
         }
 
         // Draw brush strokes & eraser marks
@@ -711,7 +727,7 @@ $(function() {
         D();
     }
 
-    // ---------- CRISP TEXT RENDERING (NO BLUR ON TOP PASS) ----------
+    // ---------- CRISP TEXT RENDERING (MANUAL SHADOW TOGGLE) ----------
     function D(){
         textElements.forEach(function(el){
             if(!el.text||el.text.trim()==='')return;
@@ -719,30 +735,30 @@ $(function() {
             var fs=(el.italic?'italic ':'')+(el.bold?'bold ':'normal')+' '+el.size+'px "'+el.font+'"';
             ctx.save(); ctx.font=fs; ctx.fillStyle=el.color; ctx.textAlign=el.align||'center'; ctx.textBaseline='middle';
             
-            if (IS_LED_NAME_PLATE) {
+            // MANUAL TEXT SHADOW (CRISP TOP LAYER)
+            if (isTextShadowActive) {
                 var isDarkColor = (el.color === '#000000' || el.color.toLowerCase() === '#000');
                 if (!isDarkColor) {
                     ctx.shadowColor = el.color;
-                    ctx.shadowBlur = 10;
                     ctx.shadowOffsetX = 0;
                     ctx.shadowOffsetY = 0;
+                    ctx.globalCompositeOperation = 'lighter';
+                    
+                    ctx.shadowBlur = 20;
                     lines.forEach(function(l, i){ ctx.fillText(l, el.x, el.y + i * lh); });
+                    ctx.shadowBlur = 8;
+                    lines.forEach(function(l, i){ ctx.fillText(l, el.x, el.y + i * lh); });
+                    ctx.globalCompositeOperation = 'source-over';
                 }
-                ctx.shadowColor = 'rgba(0, 0, 0, 0.3)';
-                ctx.shadowBlur = 3;
-                ctx.shadowOffsetX = 1;
-                ctx.shadowOffsetY = 2;
-                lines.forEach(function(l, i){ ctx.fillText(l, el.x, el.y + i * lh); });
-                
-                ctx.shadowColor = 'transparent';
-                ctx.shadowBlur = 0;
-                ctx.shadowOffsetX = 0;
-                ctx.shadowOffsetY = 0;
-                lines.forEach(function(l, i){ ctx.fillText(l, el.x, el.y + i * lh); });
-            } else {
+            } 
+            else if (!IS_LED_NAME_PLATE) {
                 ctx.shadowColor='rgba(0,0,0,0.3)'; ctx.shadowBlur=2; ctx.shadowOffsetX=1; ctx.shadowOffsetY=1;
-                lines.forEach(function(l,i){ctx.fillText(l,el.x,el.y+i*lh);});
             }
+
+            // Draw crisp solid text on top
+            ctx.shadowColor = 'transparent';
+            ctx.shadowBlur = 0;
+            lines.forEach(function(l, i){ ctx.fillText(l, el.x, el.y + i * lh); });
 
             if(el.id===editingId&&showCursor){
                 ctx.shadowColor='transparent';ctx.shadowBlur=0;
@@ -877,7 +893,7 @@ $(function() {
     });
 
     $(document).on('keydown', function(e) {
-        if (!editingId || IF()) return;
+        if (!editingId) return;
         var el = textElements.find(function(t) { return t.id === editingId; });
         if (!el) return;
 
@@ -963,15 +979,11 @@ $(function() {
                 t.zoneIdx=i;
                 textElements.push(t);
                 var ta=document.getElementById('tz_input_'+i);
-                if(ta){
-                    ta.value=t.text;
-                    var cnt=document.getElementById('tz_cnt_'+i);
-                    if(cnt)cnt.textContent=t.text.length;
-                }
+                if(ta)ta.value=t.text;
                 var sd=document.getElementById('tz_size_display_'+i);
                 if(sd)sd.value=t.size+'px';
             });
-            currentColor = (IS_LED_MIRROR || IS_LED_NAME_PLATE) ? '#FFFDD0' : '#FFFFFF';
+            currentColor = (IS_LED_MIRROR || IS_LED_NAME_PLATE) ? '#FFFDD0' : '#FFD700';
         }
         R();
         $img.css('visibility','hidden');
@@ -1074,6 +1086,10 @@ $(function() {
             secondNeonColor = '#FFFF00';
             currentColor = firstNeonColor;
         } else {
+            isDesignShadowActive = false;
+            isTextShadowActive = false;
+            $('#btnDesignShadow').removeClass('active').text('🖼️ Design Shadow: OFF');
+            $('#btnTextShadow').removeClass('active').text('🔤 Text Shadow: OFF');
             currentColor='<?php echo $initial_flower_color; ?>';
             activeBaseBackground='<?php echo $default_base; ?>';
             toggleBaseBackground(activeBaseBackground);
@@ -1148,9 +1164,10 @@ $(function() {
         var snap=canvas.toDataURL('image/jpeg',0.85);
         $btn.prop('disabled',true).text('Adding...');
         
+        var shadowState = IS_LED_NAME_PLATE ? ` | DesignShadow:${isDesignShadowActive?'ON':'OFF'}, TextShadow:${isTextShadowActive?'ON':'OFF'}` : '';
         var colorString = IS_LED_MIRROR 
             ? 'Neon 1: ' + firstNeonColor + ' | Neon 2: ' + secondNeonColor + (blinkActive ? ' (Blinking)' : '')
-            : currentColor + ' (Artwork) | ' + globalTextColor + ' (Text)';
+            : currentColor + ' (Artwork) | ' + globalTextColor + ' (Text)' + shadowState;
             
         $.ajax({
             url:'ajax/add-to-cart.php',
