@@ -199,24 +199,22 @@ function get_gallery()
 }
 
 
-// 1. Get products for home page (WITH LIMIT & ONLY REQUIRED COLUMNS)
-function get_product($limit = 8)
+// get products for home page
+function get_product()
 {
     global $conn;
     $products = [];
 
-    // Sirf zaroori columns select karein, heavy JSON columns (editor_config etc.) ko ignore karein
-    $sql = "SELECT id, pro_id, pro_name, selling_price, mrp, pro_img, slug_url, trending 
-            FROM `products` 
-            WHERE status = 1 
-            ORDER BY id DESC 
-            LIMIT ?";
-            
-    $stmt = $conn->prepare($sql);
+    // Prepare the SQL statement with a placeholder (?)
+    $stmt = $conn->prepare("SELECT * FROM `products` WHERE status = 1");
 
     if ($stmt) {
-        $stmt->bind_param("i", $limit);
+        // Bind the variable to the placeholder ("i" for integer)
+
+        // Execute the query
         $stmt->execute();
+
+        // Get the result
         $result = $stmt->get_result();
 
         while ($row = $result->fetch_assoc()) {
@@ -226,24 +224,21 @@ function get_product($limit = 8)
     return $products;
 }
 
-// 2. Get relative/random products (WITH LIMIT & OPTIMIZED COLUMNS)
-function get_rel_product($limit = 8)
+function get_rel_product()
 {
     global $conn;
     $products = [];
 
-    // SELECT * ki jagah specific columns + LIMIT 
-    $sql = "SELECT id, pro_id, pro_name, selling_price, mrp, pro_img, slug_url, trending 
-            FROM `products` 
-            WHERE status = 1 
-            ORDER BY RAND() 
-            LIMIT ?";
-            
-    $stmt = $conn->prepare($sql);
+    // Prepare the SQL statement with a placeholder (?)
+    $stmt = $conn->prepare("SELECT * FROM `products` WHERE status = 1 order by rand()");
 
     if ($stmt) {
-        $stmt->bind_param("i", $limit);
+        // Bind the variable to the placeholder ("i" for integer)
+
+        // Execute the query
         $stmt->execute();
+
+        // Get the result
         $result = $stmt->get_result();
 
         while ($row = $result->fetch_assoc()) {
@@ -252,7 +247,6 @@ function get_rel_product($limit = 8)
     }
     return $products;
 }
-
 function get_sub_category()
 {
     global $conn;
@@ -341,23 +335,21 @@ function get_trending_product()
 {
     global $conn;
 
-    $sql = "SELECT id, pro_id, pro_name, selling_price, mrp, pro_img, slug_url, trending 
-            FROM `products` 
-            WHERE `trending` = 1 AND status = 1 
-            ORDER BY id DESC LIMIT 8";
-            
+    $sql = "SELECT * FROM `products` where `trending` = 1 order by id desc limit 8";
     $res = mysqli_query($conn, $sql);
 
+
     if (!$res) {
-        return []; // Never redirect on query fail, simply return empty array
+        header("Location: 500.php");
+        exit();
     }
 
-    $trendingProducts = [];
+    $trendingProducts = []; // ✅ Initialize the array before using
     while ($row = mysqli_fetch_assoc($res)) {
         $trendingProducts[] = $row;
     }
 
-    return $trendingProducts;
+    return $trendingProducts; // ✅ Return the result
 }
 
 // blog fetch for home page 
@@ -571,16 +563,18 @@ function footer_product()
 {
     global $conn;
 
-    $sql_foot = "SELECT id, pro_id, pro_name, selling_price, mrp, pro_img, slug_url 
-                 FROM `products` 
-                 WHERE status = 1 
-                 ORDER BY id DESC LIMIT 6";
-                 
+    $sql_foot = "SELECT * FROM `products` order by rand() limit 6 ";
     $res_foot = mysqli_query($conn, $sql_foot);
+
     $product = [];
 
-    if ($res_foot && mysqli_num_rows($res_foot) > 0) {
-        while ($row = mysqli_fetch_assoc($res_foot)) {
+    if (!$res_foot) {
+        header('Location: 500.php');
+    }
+    while ($row = mysqli_fetch_assoc($res_foot)) {
+        if (!$row) {
+            header("Location: 404.php");
+        } else {
             $product[] = $row;
         }
     }
@@ -590,18 +584,19 @@ function footer_product()
 function fetch_product_by_sub_cat($sub_cat_id)
 {
     global $conn;
-    $sub_cat_id = (int)$sub_cat_id;
 
-    $sql_foot = "SELECT id, pro_id, pro_name, selling_price, mrp, pro_img, slug_url 
-                 FROM `products` 
-                 WHERE `pro_sub_cate` = $sub_cat_id AND status = 1 
-                 ORDER BY id DESC LIMIT 8";
-                 
+    $sql_foot = "SELECT * FROM `products` where `pro_sub_cate` = $sub_cat_id OR slug_url limit 8";
     $res_foot = mysqli_query($conn, $sql_foot);
+
     $product = [];
 
-    if ($res_foot && mysqli_num_rows($res_foot) > 0) {
-        while ($row = mysqli_fetch_assoc($res_foot)) {
+    if (!$res_foot) {
+        header('Location: 500.php');
+    }
+    while ($row = mysqli_fetch_assoc($res_foot)) {
+        if (!$row) {
+            header("Location: 404.php");
+        } else {
             $product[] = $row;
         }
     }
@@ -797,3 +792,46 @@ function limit_words($string, $word_limit = 20)
     return $string;
 }
 
+// ====== NEW ADDITION FOR INDEX PAGE OPTIMIZATION ======
+function get_custom_products_by_type($type, $limit = 8) {
+    global $conn;
+    $products = [];
+    $sql = "";
+    
+    if ($type == 'mirror') {
+        // pro_sub_cate 356 = LED Mirrors
+        $sql = "SELECT id, pro_id, pro_name, selling_price, mrp, pro_img, slug_url, trending 
+                FROM `products` 
+                WHERE status = 1 AND (pro_sub_cate = 356 OR pro_name LIKE '%mirror%') 
+                ORDER BY id DESC LIMIT ?";
+    } elseif ($type == 'name_plate') {
+        // pro_sub_cate 355 = Normal Premium Name Plates
+        $sql = "SELECT id, pro_id, pro_name, selling_price, mrp, pro_img, slug_url, trending 
+                FROM `products` 
+                WHERE status = 1 AND (pro_sub_cate = 355) 
+                ORDER BY id DESC LIMIT ?";
+    } elseif ($type == 'led_name_plate') {
+        // pro_sub_cate 365 = LED Name Plates & Neon Signs
+        $sql = "SELECT id, pro_id, pro_name, selling_price, mrp, pro_img, slug_url, trending 
+                FROM `products` 
+                WHERE status = 1 AND (pro_sub_cate = 365 OR pro_name LIKE '%neon%') 
+                ORDER BY id DESC LIMIT ?";
+    } else {
+        // Fallback generic fetch
+        $sql = "SELECT id, pro_id, pro_name, selling_price, mrp, pro_img, slug_url, trending 
+                FROM `products` 
+                WHERE status = 1 ORDER BY id DESC LIMIT ?";
+    }
+
+    $stmt = $conn->prepare($sql);
+    if ($stmt) {
+        $stmt->bind_param("i", $limit);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        while ($row = $result->fetch_assoc()) {
+            $products[] = $row;
+        }
+        $stmt->close();
+    }
+    return $products;
+}
